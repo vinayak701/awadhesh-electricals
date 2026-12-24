@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Awadhesh Electricals & Electronics</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f5f5;color:#222}
+header{background:#641b2e;color:white;text-align:center;padding:25px 10px}
+header h1{margin:0;font-size:25px}
+nav{background:#35101c;padding:14px;text-align:center}
+nav a{color:white;text-decoration:none;margin:10px}
+.hero{background:#641b2e;color:white;text-align:center;padding:45px 15px}
+.hero h2{font-size:28px}
+.btn{background:#ffcf40;color:#222;padding:12px 20px;border-radius:6px;text-decoration:none;display:inline-block}
+section{max-width:1100px;margin:auto;padding:25px 14px}
+h2{text-align:center;color:#641b2e}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px}
+.card{background:white;padding:18px;border-radius:10px;text-align:center;box-shadow:0 2px 8px #ddd}
+.card button{background:#641b2e;color:white;padding:10px;border:0;border-radius:5px;cursor:pointer}
+.price{color:#a21f39;font-weight:bold;font-size:18px}
+footer{background:#35101c;color:white;text-align:center;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>Awadhesh Electricals & Electronics</h1>
+<p>Kumarganj, Ayodhya</p>
+</header>
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#contact">Contact</a>
+</nav>
+<div class="hero" id="home">
+<h2>हर घर की जरूरत, सही दाम के साथ!</h2>
+<p>Fridge | Washing Machine | Cooler | Triveni Almirah</p>
+<a class="btn" href="#products">सामान देखें</a>
+</div>
+<section id="products">
+<h2>हमारे प्रोडक्ट</h2>
+<div class="products" id="productList"></div>
+</section>
+<section id="contact">
+<h2>हमसे संपर्क करें</h2>
+<p style="text-align:center">Kumarganj, Ayodhya, Hanumangarhi Pillar No. 26</p>
+<p style="text-align:center">WhatsApp: 7275918581</p>
+<p style="text-align:center"><a class="btn" href="https://wa.me/917275918581">WhatsApp पर संपर्क करें</a></p>
+</section>
+<footer>Awadhesh Electricals & Electronics</footer>
+<script>
+const products=[
+["Voltas Washing Machine 7kg","₹10,600"],
+["Voltas Fridge","₹12,500"],
+["LG Washing Machine 7kg","₹11,800"],
+["LG Fridge","₹13,799"],
+["Triveni Almirah ST 2","₹10,500"],
+["Triveni Almirah ST 3","₹11,000"],
+["Triveni Almirah GT 2","₹13,499"],
+["Triveni Almirah GT 3","₹14,499"],
+["Triveni Almirah GT 3D","₹15,599"],
+["Cooler","कीमत के लिए संपर्क करें"],
+["Bed","कीमत के लिए संपर्क करें"],
+["Sofa","कीमत के लिए संपर्क करें"],
+["LED TV","कीमत के लिए संपर्क करें"],
+["Ceiling Fan","कीमत के लिए संपर्क करें"],
+["Mixer","कीमत के लिए संपर्क करें"],
+["Heater","कीमत के लिए संपर्क करें"]
+];
+products.forEach(p=>{
+document.getElementById("productList").innerHTML+=
+`<div class="card"><h3>${p[0]}</h3><p class="price">${p[1]}</p>
+<button onclick="order('${p[0]}')">WhatsApp पर ऑर्डर करें</button></div>`;
+});
+function order(name){
+let msg="नमस्ते, मुझे "+name+" खरीदना है। कृपया जानकारी दें।";
+window.open("https://wa.me/917275918581?text="+encodeURIComponent(msg),"_blank");
+}
+</script>
+</body>
+</html>
